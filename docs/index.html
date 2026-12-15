@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8EK7hpbDgvAB6qEZ4Y6tvGe/TRLOgrJ33MJw3Aojab0='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KV6cryq3Bc3m7mJHK4dskwTql8ArK1E2XUuu3nHcuWk='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>拾页 · Codex 会话找回、搜索与导出 | Session Shelf</title>
@@ -118,7 +118,17 @@ aside{max-height:245px;flex:none;border-right:0;border-bottom:1px solid var(--li
 article{height:65dvh;flex:none}.toolbar{flex-wrap:wrap}.toolbar #summary{order:5;width:100%}
 #messages{padding:0 13px 20px}#bar{padding:12px 14px}.options{gap:9px}#subject{font-size:16px}
 footer{font-size:12px}dialog{padding:20px 16px}
-}</style>
+}
+.examples{display:flex;align-items:center;gap:0 20px;flex-wrap:wrap}
+.examples .example{font-size:14px;font-weight:600;line-height:1.55}
+.examples .plain:hover{text-decoration:underline}
+#trialFoot,#trialFinish{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;font-size:14px;gap:8px}
+#trialFoot{padding-top:12px;margin:17px 0 0;border-top:1px solid var(--line);color:var(--sub)}
+#trialFinish{background:#e5f1ea;border-radius:10px;padding:13px 15px;margin-bottom:12px}
+#trialFoot a,#trialFinish a,#webArchive a{color:var(--green);font-weight:650;text-decoration:underline;text-underline-offset:3px}
+#webArchive{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+#webArchive a.small{background:var(--green);color:white;text-decoration:none}
+@media(max-width:500px){.examples{gap:0 15px}.examples .example{font-size:13px}.examples i{display:none}.top{gap:9px}}</style>
 </head>
 <body>
 <header><div class="top">
@@ -135,7 +145,8 @@ footer{font-size:12px}dialog{padding:20px 16px}
 <h1>侧栏里找不到？<br>翻翻<span>本地记录</span>。</h1>
 <p>从电脑里留存的 Codex 会话文件中查找原话，<br class="wide">导出 Markdown，或摘一段接着聊。</p>
 <div class="actions"><button id="folder" class="primary"><i data-icon="folder"></i>选择会话文件夹</button><button id="files"><i data-icon="file"></i>选文件</button></div>
-<button class="plain example" id="demo">先用示例体验 <i data-icon="arrow"></i></button>
+<div class="examples"><button class="plain example" id="demo">先用示例体验 <i data-icon="arrow"></i></button><button class="plain example" id="trial"><i data-icon="box"></i>试用批量归档</button>
+<a class="plain example" href="./year/" id="annual" target="_blank" rel="noopener noreferrer">年度回顾 ↗</a></div>
 </div>
 <div class="poster" aria-label="拖放文件区">
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 460 328" fill="none">
@@ -613,5 +624,171 @@ $('md').onclick=()=>{
 $('handoff').onclick=()=>{
   const area=el('textarea');area.value=Shelf.handoff(currentData);area.rows=12;area.spellcheck=false;
   modal('接续摘录',el('p','按顺序摘录需求和最近回复，长段会截短。编辑并检查隐私后，复制到新对话。'),area,btn('复制摘录',()=>copy(area.value),'primary'));
-};</script>
+};
+;
+// The public reader has no activation form or storage. Only the built-in examples can be packed.
+const pro=false, lockerTemplate="\u003c!doctype html>\n\u003chtml lang=\"zh-CN\">\u003chead>\u003cmeta charset=\"utf-8\">\n\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; script-src 'sha256-Y5veoyNeLxJDQjyymW1vNq4gPXxgtniz0a7yKFWH3oA='; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'\">\n\u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n\u003ctitle>拾页 · 加密会话册\u003c/title>\n\u003cstyle>\n*{box-sizing:border-box}body{max-width:930px;margin:auto;background:#f5f7f3;color:#19332f;font:16px/1.72 \"Segoe UI\",\"Microsoft YaHei\",sans-serif;padding:4vw}\nsection,details{background:#fff;border-radius:16px;padding:20px;margin-top:12px;border:1px solid #dfe6dd;overflow-wrap:anywhere}\nsection{max-width:490px;margin:12vh auto 0;padding:32px}h1{font-size:26px;margin:0}p,small{color:#49645b}\ninput,button{padding:12px 15px;border:1px solid #ccd6cf;border-radius:10px;font:inherit;width:100%;margin-bottom:10px}\nbutton{color:white;background:#19332f;cursor:pointer}#lock{float:right;width:auto;padding:7px 12px}\nsummary{cursor:pointer;font-weight:bold}pre{background:#f4f6f2;border-radius:10px;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}.q{background:#fff2e9}\n\u003c/style>\u003c/head>\n\u003cbody>\u003csection id=\"gate\">\u003ch1>拾页 · 加密会话册\u003c/h1>\n\u003cp>用创建这份文件时设置的密码解锁。解密在本机完成，忘记密码无法重置。\u003c/p>\n\u003cinput id=\"pw\" autocomplete=\"off\" type=\"password\" placeholder=\"归档密码\" aria-label=\"归档密码\" autofocus>\u003cbutton id=\"go\">解锁阅读\u003c/button>\u003csmall id=\"status\" role=\"status\">\u003c/small>\u003c/section>\n\u003cmain id=\"book\" hidden>\u003cbutton id=\"lock\">重新锁定\u003c/button>\u003ch1>拾页 · 我的会话册\u003c/h1>\u003cp id=\"stat\">\u003c/p>\u003cinput id=\"find\" placeholder=\"搜索所有会话\" type=\"search\" autocomplete=\"off\">\u003cdiv id=\"rows\">\u003c/div>\u003c/main>\n\u003ctemplate id=\"cipher\">__CIPHER__\u003c/template>\n\u003cscript>'use strict';\nconst by=id=>document.getElementById(id);\nlet all=[];\nconst dec=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0));\nfunction node(t,v){\n  const n=document.createElement(t);n.textContent=v;return n;\n}\nfunction show(){\n  const q=by('find').value.trim().toLowerCase();\n  const matches=all.filter(s=>!q||s.messages.some(m=>m.value.toLowerCase().includes(q)));\n  by('stat').textContent=matches.length+' / '+all.length+' 段会话 · 点击标题展开';\n  by('rows').replaceChildren();\n  matches.forEach(s=>{\n    const d=node('details','');\n    d.append(node('summary',s.title),node('small',s.messages.length+' 条文字 · '+(s.date?new Date(s.date).toLocaleString():'时间未知')));\n    d.ontoggle=()=>{\n      if(d.open && d.children.length===2){\n        s.messages.forEach(m=>{\n          const p=node('pre',m.value);if(m.role==='user')p.className='q';\n          d.append(node('small',(m.role==='user'?'我':m.progress?'助手 · 进度':'助手')+' · '+(m.time?new Date(m.time).toLocaleString():'')),p);\n        });\n      }\n    };\n    by('rows').append(d);\n  });\n}\nby('go').onclick=async()=>{\n  if(!crypto.subtle){by('status').textContent='请把本文件保存到本机，使用新版 Chrome 或 Edge 打开。';return}\n  by('go').disabled=true;by('status').textContent='正在解密…';\n  try{\n    const [salt,iv,body]=by('cipher').content.textContent.trim().split('.');\n    const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(by('pw').value),'PBKDF2',false,['deriveKey']);\n    const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:dec(salt),iterations:600000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt']);\n    const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:dec(iv)},key,dec(body));\n    all=JSON.parse(new TextDecoder().decode(plain));\n    by('gate').hidden=true;by('book').hidden=false;by('status').textContent='';show();\n  }catch{by('status').textContent='密码有误或文件损坏。'}\n  finally{by('pw').value='';by('go').disabled=false}\n};\nby('pw').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)by('go').click()};\nby('find').oninput=show;\nby('lock').onclick=()=>{by('book').hidden=true;by('gate').hidden=false;by('find').value='';by('rows').replaceChildren();by('stat').textContent='';all=[];by('pw').focus()};\nwindow.addEventListener('pagehide',()=>by('lock').click());\u003c/script>\u003c/body>\u003c/html>", enc=new TextEncoder();
+function base64(buf){
+  const u=new Uint8Array(buf);let binary='';
+  for(let i=0;i<u.length;i+=32768)binary+=String.fromCharCode(...u.subarray(i,i+32768));
+  return btoa(binary);
+}
+function detailsLink(){
+  const link=el('a','查看版本与开售状态 ↗');
+  link.href='https://github.com/NNNaughtyDog/codex-session-shelf#pro';
+  link.target='_blank';link.rel='noopener noreferrer';
+  return link;
+}
+function activation(){
+  const group=el('div');group.id='webArchive';
+  const file=$('download').cloneNode(true);file.removeAttribute('id');
+  group.append(file,detailsLink());
+  modal('在离线版归档个人记录',
+    el('p','阅读和逐条导出 Markdown 一直免费。批量导出 ZIP、加密会话册和自定义脱敏需要离线版 1.0 的个人激活码。'),
+    el('p','下载后用桌面版 Edge 或 Chrome 打开 Shiye.html，从本机重新选择记录。原始文件不变。'),
+    el('p','想先试效果？另开示例页，不影响当前记录。'),
+    btn('用 5 段示例试归档 ↗',()=>window.open('./#archive-demo','_blank','noopener,noreferrer'),'plain'),group);
+}
+;
+const table=Uint32Array.from({length:256},(_,i)=>{
+  let v=i;for(let j=0;j<8;j++)v=v&1?0xedb88320^(v>>>1):v>>>1;return v>>>0;
+});
+function zip(files){
+  let offset=0,len=0;const local=[],central=[];
+  function header(bytes,fields){
+    const u=new Uint8Array(bytes),dv=new DataView(u.buffer);
+    for(const [at,n,width] of fields)if(width===4)dv.setUint32(at,n,true);else dv.setUint16(at,n,true);
+    return u;
+  }
+  for(const [name,data] of files){
+    const path=enc.encode(name),body=enc.encode(data);
+    let crc=0xffffffff;
+    for(const v of body)crc=table[(crc^v)&255]^(crc>>>8);
+    crc=(crc^0xffffffff)>>>0;
+    const dt=new Date(),date=((dt.getFullYear()-1980)<<9)|((dt.getMonth()+1)<<5)|dt.getDate(),time=(dt.getHours()<<11)|(dt.getMinutes()<<5)|(dt.getSeconds()>>1);
+    const props=[[4,20],[6,0x800],[10,time],[12,date],[14,crc,4],[18,body.length,4],[22,body.length,4],[26,path.length]];
+    local.push(header(30,[[0,0x04034b50,4],...props]),path,body);
+    central.push(header(46,[[0,0x02014b50,4],[4,20],...props.map(([pos,n,w])=>[pos+2,n,w]),[42,offset,4]]),path);
+    offset+=30+path.length+body.length;len+=46+path.length;
+  }
+  return new Blob([...local,...central,header(22,[[0,0x06054b50,4],[8,files.length],[10,files.length],[12,len,4],[16,offset,4]])],{type:'application/zip'});
+}
+function toZip(data){
+  const links=['# 拾页 · 会话目录\n','共 '+data.length+' 段。正文为纯文本摘录，附件与工具输出未包含在内。\n'];
+  const files=data.map((s,i)=>{
+    const id=String(i+1).padStart(4,'0'),name=id+'-'+(s.date.slice(0,10)||'undated')+'.md';
+    links.push('- ['+id+' · '+Shelf.local(s.date)+']('+name+')  '+s.title.replace(/[^\p{L}\p{N} ()。，？！、·-]/gu,' '));
+    return [name,Shelf.markdown(s)];
+  });
+  return zip([['INDEX.md',links.join('\n')+'\n'],...files]);
+}
+async function toLocked(data,pw){
+  const salt=crypto.getRandomValues(new Uint8Array(16));
+  const iv=crypto.getRandomValues(new Uint8Array(12));
+  const k=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveKey']);
+  const aes=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:600000},k,{name:'AES-GCM',length:256},false,['encrypt']);
+  const bytes=await crypto.subtle.encrypt({name:'AES-GCM',iv},aes,enc.encode(JSON.stringify(data)));
+  return lockerTemplate.replace('__CIPHER__',()=>[salt,iv,bytes].map(base64).join('.'));
+}
+function packing(){
+  const candidates=filtered.filter(s=>view(s).data.messages.length);
+  if(!candidates.length){tell('当前筛选没有可归档的对话');return}
+  const tree=el('div','','scroll'),checks=[],count=el('h3');
+  function select(){return candidates.filter((_,i)=>checks[i].checked)}
+  function number(){count.textContent='已选 '+select().length+' / '+candidates.length+' 段会话'}
+  for(const s of candidates){
+    const label=el('label'),ck=el('input');ck.type='checkbox';ck.checked=true;ck.onchange=number;
+    checks.push(ck);label.append(ck,el('span',Shelf.local(s.date).slice(0,10)+' · '+view(s).data.title));tree.append(label);
+  }
+  number();
+  const custom=el('textarea');custom.placeholder='一行一项，例如客户名称、域名或项目代号';custom.maxLength=2000;custom.id='custom';custom.rows=2;custom.spellcheck=false;custom.autocomplete='off';
+  const toggle=el('div','','row');toggle.append(count,btn('全选 / 清空',()=>{
+    const on=checks.some(c=>!c.checked);checks.forEach(c=>c.checked=on);number();
+  },'plain'));
+  const info=el('p');info.setAttribute('role','status');
+  function getData(){
+    const words=custom.value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean).sort((a,b)=>b.length-a.length);
+    if(words.length>40){info.textContent='每批最多可指定 40 项。';return}
+    const data=select().map(s=>Shelf.project(s,{words,raw:false,progress:$('progress').checked}));
+    if(!data.length){info.textContent='请先勾选至少一段会话。';return}
+    info.textContent='';return data;
+  }
+  const actions=el('div','','actions');
+  const preview=btn('检查正文',()=>{
+    const data=getData();if(!data)return;
+    const v=el('div','','scroll');v.id='preview';
+    const sel=el('select');sel.style.maxWidth='100%';
+    data.forEach((s,i)=>sel.append(new Option((i+1)+' · '+s.title,String(i))));
+    sel.onchange=()=>v.textContent=Shelf.markdown(data[Number(sel.value)]);
+    sel.onchange();const old=[...mc.childNodes];
+    modal('检查脱敏后的文字',el('p','切换下拉列表逐一核对。'),sel,v,btn('返回编辑',()=>modal('批量归档',...old),'primary'));
+  });
+  const md=btn('导出 ZIP',()=>{
+    const data=getData();if(!data)return;
+    if(!demoMode&&!pro){activation();return}
+    download('Shiye-Notes.zip',toZip(data),'application/zip');$('modal').close();
+  });md.id='zip';
+  const vault=btn('创建加密会话册',()=>{
+    const data=getData();if(!data)return;
+    if(!demoMode&&!pro){activation();return}
+    if(!crypto.subtle){info.textContent='请把文件保存到本机，用新版浏览器打开。';return}
+    const a=el('input'),b=el('input');a.id='pass';b.id='again';
+    for(const n of [a,b]){n.type='password';n.autocomplete='new-password';n.maxLength=512}
+    a.placeholder='归档密码，至少 12 个字符';b.placeholder='再输入一次密码';
+    const note=el('p');note.setAttribute('role','status');
+    const old=[...mc.childNodes],group=el('div','','actions');
+    const make=btn('加密并下载',async()=>{
+      if(a.value.trim().length<12){note.textContent='请设置至少 12 个字符的密码。';return}
+      if(a.value!==b.value){note.textContent='两次输入不同，请核对。';return}
+      note.textContent='正在本机加密…';make.disabled=true;
+      try{
+        const page=await toLocked(data,a.value);
+        if(!make.isConnected)return;
+        download('Shiye-Book.html',page,'text/html;charset=utf-8');$('modal').close();
+        tell('请先打开下载的文件，确认可用密码解锁。');
+      }catch{note.textContent='加密失败，请缩小范围后重试。'}
+      finally{a.value='';b.value='';make.disabled=false}
+    },'primary');make.id='encrypt';
+    group.append(make,btn('返回编辑',()=>modal('批量归档',...old)));
+    modal('为 '+data.length+' 段会话设置密码',el('p','生成可断网阅读和搜索的 HTML 文件。请用独立的长密码，妥善保存。忘记密码无法恢复。保留原始日志备份。'),a,b,note,group);
+  },'primary');vault.id='vault';
+  actions.append(preview,md,vault);
+  modal('批量归档',el('p',demoMode?'当前为示例模式，导出的文件包含虚构对话。':'仅列出当前筛选下有正文的会话。可先按项目或文字搜索。'),toggle,tree,
+    el('h3','额外遮盖的文字'),custom,el('p','按原样匹配，区分大小写。批量导出始终开启基础脱敏，沿用进度开关。ZIP 为明文，请先检查内容。'),info,actions);
+  if(!demoMode&&!pro)mc.append(el('p','可免费检查脱敏预览，导出个人文件需激活专业版。','hint'),btn('输入激活码',activation,'plain'));
+}
+$('pack').onclick=packing;
+;
+const finished=el('div');finished.id='trialFinish';finished.hidden=true;
+const statusLine=el('span');finished.setAttribute('role','status');finished.append(statusLine,detailsLink());
+$('alert').after(finished);
+const packButton=$('pack');
+packButton.hidden=false;
+function trial(){
+  if(!demoMode)return activation();
+  search();
+  if(!filtered.length){tell('请先清除筛选或更换关键词');return}
+  packing();
+  const custom=$('custom');
+  if(!custom)return;
+  custom.value='海边书店';
+  const foot=el('div');foot.id='trialFoot';
+  foot.append(el('span','用自己的记录归档需离线专业版。'),detailsLink());mc.append(foot);
+}
+packButton.onclick=trial;
+const nativeOpenShelf=openShelf;
+openShelf=function(note){
+  finished.hidden=true;
+  packButton.textContent=demoMode?'试用批量归档':'批量归档说明';
+  nativeOpenShelf(note);
+};
+$('trial').onclick=()=>{$('demo').click();trial()};
+document.addEventListener('click',e=>{
+  if(!demoMode||!(e.target instanceof HTMLAnchorElement))return;
+  const name=e.target.download;
+  if(!['Shiye-Notes.zip','Shiye-Book.html'].includes(name))return;
+  statusLine.textContent=name.endsWith('.zip')?'示例 ZIP 已生成。解压后先打开 INDEX.md。':'加密示例已生成。请用刚才设置的密码打开 Shiye-Book.html。';
+  finished.hidden=false;
+},true);
+if(location.hash==='#archive-demo')$('trial').click();</script>
 </body></html>

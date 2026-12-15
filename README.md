@@ -2,7 +2,7 @@
 
 **在侧栏里找不到昨晚的对话？** 如果电脑里还留着 Codex 的 JSONL 记录，拾页可以在本机搜索、阅读、摘录并导出其中的文字。免安装，可断网。
 
-[打开免费阅读器](https://nnnaughtydog.github.io/codex-session-shelf/)　·　[下载离线版 Shiye.html](https://github.com/NNNaughtyDog/codex-session-shelf/releases/latest/download/Shiye.html)　·　[版本与校验值](https://github.com/NNNaughtyDog/codex-session-shelf/releases)
+[打开免费阅读器](https://nnnaughtydog.github.io/codex-session-shelf/)　·　[在线试用批量归档](https://nnnaughtydog.github.io/codex-session-shelf/#archive-demo)　·　[下载离线版 Shiye.html](https://github.com/NNNaughtyDog/codex-session-shelf/releases/latest/download/Shiye.html)　·　[版本与校验值](https://github.com/NNNaughtyDog/codex-session-shelf/releases)
 
 **[做一张 Codex 年度回顾海报 ↗](https://nnnaughtydog.github.io/codex-session-shelf/year/)**　免费在本机生成提问热力图，查看活跃天数、最长连续天数，导出 PNG。可切换成月度统计，隐藏具体日期。海报不含对话或项目名。
 
@@ -47,7 +47,9 @@ Windows 上按 Win + E，在地址栏粘贴路径。使用自定义 `CODEX_HOME`
 - 按指定文字遮盖客户名、内部代号等，导出前逐段检查。
 - 创建一个可独立打开、解锁后可全文搜索的加密 HTML 会话册。密码由用户设置，没有找回功能。请先验证能解锁再妥善备份。
 
-**专业版 1.0** 的个人文件批量导出需要离线激活码。当前开放示例体验。激活码仅在本机验证，选择记住时只在当前浏览器保存激活码。换浏览器或移动文件后可能需要重输。
+**专业版 1.0** 计划在爱发电售卖，个人版 49 元一次买断当前版本。当前开放示例体验。正式开售前请勿付款。个人文件批量导出需要离线激活码。激活码仅在本机验证，选择记住时只在当前浏览器保存激活码。换浏览器或移动文件后可能需要重输。
+
+**[用 5 段虚构对话试一次](https://nnnaughtydog.github.io/codex-session-shelf/#archive-demo)**　无需提供自己的记录。点「检查正文」看“海边书店”是否已隐去，然后导出 ZIP 查看目录，或创建加密会话册。给示例设置单独的测试密码，下载后双击 HTML，解锁并搜索「读书会」。示例可重复使用。
 
 ## 问题反馈
 
