@@ -4,6 +4,8 @@
 
 [打开免费阅读器](https://nnnaughtydog.github.io/codex-session-shelf/)　·　[下载离线版 Shiye.html](https://github.com/NNNaughtyDog/codex-session-shelf/releases/latest/download/Shiye.html)　·　[版本与校验值](https://github.com/NNNaughtyDog/codex-session-shelf/releases)
 
+**[做一张 Codex 年度回顾海报 ↗](https://nnnaughtydog.github.io/codex-session-shelf/year/)**　免费在本机生成提问热力图，查看活跃天数、最长连续天数，导出 PNG。可切换成月度统计，隐藏具体日期。海报不含对话或项目名。
+
 **创作者主页**　拾页已入驻爱发电，账号为 [拾页工具（shiyeTools）](https://afdian.com/a/shiyeTools)。专业版尚未开售，请勿使用「自选金额」购买，赞助不会发放激活码。
 
 ![在虚构的书店项目里搜索和导出会话](assets/reader.png)
@@ -52,6 +54,8 @@ Windows 上按 Win + E，在地址栏粘贴路径。使用自定义 `CODEX_HOME`
 请在 [Issues](https://github.com/NNNaughtyDog/codex-session-shelf/issues) 写明系统、浏览器、版本及复现步骤。**请勿上传真实日志、私人对话、激活码、账号信息或未脱敏截图。** 如需示例，请使用虚构内容。
 
 ## English
+
+[Codex Year in Review](https://nnnaughtydog.github.io/codex-session-shelf/year/) turns your local session logs into an activity heatmap or monthly chart. Download a PNG with prompt counts, active days and longest streak. The sample uses fictional data. These are local counts, not billing metrics.
 
 Open [Session Shelf](https://nnnaughtydog.github.io/codex-session-shelf/) to search and read locally retained Codex conversations. The interface is in Simplified Chinese. The [standalone HTML file](https://github.com/NNNaughtyDog/codex-session-shelf/releases/latest/download/Shiye.html) works offline. Select the sessions folder, search for a phrase and export one transcript to Markdown for free. Files stay on the device. Review all text before sharing. Missing or cloud-only files cannot be recovered.
 
