@@ -1,0 +1,56 @@
+# 拾页 · Codex Session Shelf
+
+**在侧栏里找不到昨晚的对话？** 如果电脑里还留着 Codex 的 JSONL 记录，拾页可以在本机搜索、阅读、摘录并导出其中的文字。免安装，可断网。
+
+[打开免费阅读器](https://nnnaughtydog.github.io/codex-session-shelf/)　·　[下载离线版 Shiye.html](https://github.com/NNNaughtyDog/codex-session-shelf/releases/latest/download/Shiye.html)　·　[版本与校验值](https://github.com/NNNaughtyDog/codex-session-shelf/releases)
+
+![在虚构的书店项目里搜索和导出会话](assets/reader.png)
+
+## 第一次使用
+
+1. 用新版桌面 Edge 或 Chrome 打开阅读器，点 **先用示例体验**。可以搜索「读书会」，试试导出和接续摘录。
+2. 点 **选择会话文件夹**。用下表找到记录，数据多时先选最近的月份。也可以直接选择单个 JSONL 文件。
+3. 输入曾经说过的词或项目名，找到对话。用 **导出 MD** 保存文字，或编辑 **接续摘录** 后粘贴到新会话。
+
+| 系统 | 常用记录 | 已归档 |
+| --- | --- | --- |
+| Windows | `%USERPROFILE%\.codex\sessions` | `%USERPROFILE%\.codex\archived_sessions` |
+| macOS / Linux | `~/.codex/sessions` | `~/.codex/archived_sessions` |
+
+Windows 上按 Win + E，在地址栏粘贴路径。使用自定义 `CODEX_HOME` 时请改为你自己的目录。只选对应子文件夹，**不要选择整个 .codex**。
+
+## 能找到哪些内容
+
+- 文件夹模式只读 `rollout-*.jsonl`。以 `event_msg` 中的用户和助手文字为主，兼容部分旧版 `response_item` 消息。进度可按需显示。
+- 已删除、仅存在于云端、未写入日志的内容无法找回。不会把对话写回应用侧栏。日志版本、回退或截断可能导致结果不完整。请保留原文件。
+- 导出是文字摘录，不含图片、附件、工具输出和推理内容。接续摘录由原文拼成，不调用模型。使用前请核对上下文。
+- 每批最多读取 10,000 个候选文件和约 4,000 万个正文字符。单行超过约 1,600 万字符会跳过。建议按月分批。
+
+## 隐私
+
+页面没有分析脚本、远程依赖或上传接口。浏览器选择目录时可能使用“上传”字样，表示授权当前页面访问所选文件。可以先下载 HTML，断网后再打开。页面访问、下载和主动打开外部链接会连接对应的网站。
+
+默认尝试遮盖部分邮箱、手机号、令牌、密钥和用户目录。**自动脱敏可能遗漏，请在分享前检查全部内容。** 单条导出可关闭基础脱敏。明文 Markdown 和 ZIP 请自行妥善保管。
+
+<a id="pro"></a>
+## 离线版与专业版
+
+单个 HTML 文件，双击打开。搜索、逐段 Markdown 导出、基础脱敏和接续摘录免费使用，不限次数。
+
+需要整理多段对话时，离线版还提供以下功能。先打开示例，再点 **批量归档** 即可完整试用。
+
+- 将筛选出的多段会话一次导出为带有 `INDEX.md` 目录的 ZIP。
+- 按指定文字遮盖客户名、内部代号等，导出前逐段检查。
+- 创建一个可独立打开、解锁后可全文搜索的加密 HTML 会话册。密码由用户设置，没有找回功能。请先验证能解锁再妥善备份。
+
+**专业版 1.0** 的个人文件批量导出需要离线激活码。当前开放示例体验。激活码仅在本机验证，选择记住时只在当前浏览器保存激活码。换浏览器或移动文件后可能需要重输。
+
+## 问题反馈
+
+请在 [Issues](https://github.com/NNNaughtyDog/codex-session-shelf/issues) 写明系统、浏览器、版本及复现步骤。**请勿上传真实日志、私人对话、激活码、账号信息或未脱敏截图。** 如需示例，请使用虚构内容。
+
+## English
+
+Open [Session Shelf](https://nnnaughtydog.github.io/codex-session-shelf/) to search and read locally retained Codex conversations. The interface is in Simplified Chinese. The [standalone HTML file](https://github.com/NNNaughtyDog/codex-session-shelf/releases/latest/download/Shiye.html) works offline. Select the sessions folder, search for a phrase and export one transcript to Markdown for free. Files stay on the device. Review all text before sharing. Missing or cloud-only files cannot be recovered.
+
+独立开发的第三方工具，与 OpenAI 无隶属关系。免费阅读器源文件见 [docs/index.html](docs/index.html)。允许个人在自己的设备上下载使用。
