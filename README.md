@@ -4,6 +4,8 @@
 
 [打开免费阅读器](https://nnnaughtydog.github.io/codex-session-shelf/)　·　[在线试用批量归档](https://nnnaughtydog.github.io/codex-session-shelf/#archive-demo)　·　[下载离线版 Shiye.html](https://github.com/NNNaughtyDog/codex-session-shelf/releases/latest/download/Shiye.html)　·　[版本与校验值](https://github.com/NNNaughtyDog/codex-session-shelf/releases)
 
+**[换电脑前，核对 Codex 会话备份 ↗](https://nnnaughtydog.github.io/codex-session-shelf/check/)**　从原电脑和备份盘各选一份会话目录，免费检查漏拷、空文件和内容差异。文件大小相同也会逐字节比对。可下载单个 HTML 离线运行。
+
 **[做一张 Codex 年度回顾海报 ↗](https://nnnaughtydog.github.io/codex-session-shelf/year/)**　免费在本机生成提问热力图，查看活跃天数、最长连续天数，导出 PNG。可切换成月度统计，隐藏具体日期。海报不含对话或项目名。
 
 **创作者主页**　拾页已入驻爱发电，账号为 [拾页工具（shiyeTools）](https://afdian.com/a/shiyeTools)。专业版尚未开售，请勿使用「自选金额」购买，赞助不会发放激活码。
@@ -29,6 +31,14 @@ Windows 上按 Win + E，在地址栏粘贴路径。使用自定义 `CODEX_HOME`
 - 已删除、仅存在于云端、未写入日志的内容无法找回。不会把对话写回应用侧栏。日志版本、回退或截断可能导致结果不完整。请保留原文件。
 - 导出是文字摘录，不含图片、附件、工具输出和推理内容。接续摘录由原文拼成，不调用模型。使用前请核对上下文。
 - 每批最多读取 10,000 个候选文件和约 4,000 万个正文字符。单行超过约 1,600 万字符会跳过。建议按月分批。
+
+## 重装或换机时，怎么核对备份
+
+1. 先自行复制会话文件，等复制完成且记录停止写入。打开[备份核对](https://nnnaughtydog.github.io/codex-session-shelf/check/)，或先用示例看看哪里会报差异。
+2. 选择原来的 `sessions` 和备份的 `sessions`，点「开始核对」。如果还有 `archived_sessions`，另核对一次。可选文件管理器能访问的 NAS 目录。
+3. 需要定位差异时点「显示相对路径」。改名、移动、仍在记录的会话都可能导致差异。请保留两份副本，用阅读器抽查重要对话。
+
+核对工具只读浏览器交给它的 `rollout-*.jsonl`，不改动文件。它无法判断你是否重复选择了同一个目录。两边一致也不能保证原件完整、索引可用或应用能恢复历史。请勿据此删除原件。
 
 ## 隐私
 
@@ -56,6 +66,8 @@ Windows 上按 Win + E，在地址栏粘贴路径。使用自定义 `CODEX_HOME`
 请在 [Issues](https://github.com/NNNaughtyDog/codex-session-shelf/issues) 写明系统、浏览器、版本及复现步骤。**请勿上传真实日志、私人对话、激活码、账号信息或未脱敏截图。** 如需示例，请使用虚构内容。
 
 ## English
+
+[Check a Codex session backup](https://nnnaughtydog.github.io/codex-session-shelf/check/) compares two folders of `rollout-*.jsonl` files by relative path, size and bytes. It flags missing files, extra files, read errors and empty pairs. Keep the originals and verify important conversations separately. The tool does not copy files or restore the sidebar.
 
 [Codex Year in Review](https://nnnaughtydog.github.io/codex-session-shelf/year/) turns your local session logs into an activity heatmap or monthly chart. Download a PNG with prompt counts, active days and longest streak. The sample uses fictional data. These are local counts, not billing metrics.
 

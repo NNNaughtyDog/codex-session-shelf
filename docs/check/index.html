@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5xHRT88Pgy4glulhrj6SRkN5nDi7x5gctBuWZZf0K8I='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Codex 会话备份核对 · 换电脑或重装前检查 JSONL 副本 | 拾页</title>
+<meta name="description" content="免费离线对比本地和备份盘中的 Codex 会话记录。识别漏拷的文件、同大小但字节不同的副本和空文件。支持映射到本机的 NAS 目录。">
+<link rel="canonical" href="https://nnnaughtydog.github.io/codex-session-shelf/check/">
+<meta property="og:title" content="Codex 会话备份核对 · 拾页">
+<meta property="og:description" content="两份记录，逐个核对。无需登录，文件只在本机比较。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nnnaughtydog.github.io/codex-session-shelf/check/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231c322f'/%3E%3Cpath fill='%23ff8c54' d='M6 9h8l3 3h9v12H6z'/%3E%3C/svg%3E">
+<style>*{box-sizing:border-box}
+:root{--ink:#172e2d;--sub:#4c625d;--light:#76877f;--line:#d8e0d9;--green:#226052;--paper:#f8f9f5;--sun:#ff8951}
+body{width:min(90%,1080px);margin:0 auto;background:var(--paper);color:var(--ink);font:15px/1.7 "Segoe UI","Microsoft YaHei",sans-serif}
+button,a{font:inherit;color:var(--green);font-weight:600;cursor:pointer}
+a{text-decoration:none}
+a:hover{text-decoration:underline}
+button{border:none;background:none;padding:0}
+button:hover:not(:disabled){text-decoration:underline}
+button:disabled{opacity:.52;cursor:default}
+:focus-visible{outline:3px solid #d1622c;outline-offset:3px}
+[hidden]{display:none!important}
+header,footer,.row,.more,.brand,.actions,.safe,.eyebrow,.pick,#bar,#counts{display:flex;align-items:center}
+header{height:80px;border-bottom:1px solid var(--line);gap:17px}
+header span,p,footer,details{color:var(--sub)}
+.brand{font-size:21px;font-weight:750;gap:10px;color:var(--ink)}
+#offline{margin-left:auto;font-size:14px}
+.hero,#guide{display:grid;grid-template-columns:0.91fr 1.09fr;align-items:center;gap:6%}
+.hero{margin:clamp(44px,6vw,80px) 0}
+.eyebrow{font:700 12px Consolas,monospace;letter-spacing:1.55px;color:var(--green)}
+.eyebrow i{width:26px;border:2px solid var(--sun);margin-right:10px;border-radius:4px}
+h1{font-size:clamp(35px,4.2vw,55px);line-height:1.23;margin:19px 0;letter-spacing:-.04em}
+em{font-style:normal;color:var(--green)}
+h2{font-size:21px;line-height:1.5;margin:0}
+p{margin:9px 0}
+.hero>div:first-child>p{font-size:16px;line-height:1.86}
+.safe{color:var(--green);gap:8px;font-size:14px;margin-top:22px}
+.panel,#result{padding:26px;border:1px solid var(--line);border-radius:22px;background:#fff;box-shadow:0 12px 35px #0f352c07}
+.panel{min-width:0}
+.pair{position:relative;display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.pick{border:1px dashed #b6c8bf;gap:15px;border-radius:12px;padding:16px;text-align:left;background:#f8faf8;color:var(--ink);overflow-wrap:anywhere;line-height:1.5;transition:.15s}
+.pick b{font:700 17px Consolas,monospace;display:grid;place-items:center;min-width:42px;height:42px;background:#e1eee6;color:var(--green);border-radius:12px}
+#pickB b{color:#8e421c;background:#ffe7d6}
+.pick.ready,.pick:hover:not(:disabled){border:1px solid var(--green);text-decoration:none;background:#eef6ef}
+.pick small{display:block;color:var(--sub);font-weight:400;font-size:13px;margin-top:4px}
+.pick i{margin-left:auto;font:22px Arial;color:var(--green)}
+.actions{margin:20px 0 0;gap:20px;flex-wrap:wrap}
+#compare,.read{color:#fff;background:var(--green);padding:11px 22px;border-radius:11px;white-space:nowrap}
+#compare:hover:not(:disabled),.read:hover{background:#154c40;text-decoration:none}
+#status{font-size:13px;margin:12px 0 0}
+progress{width:100%;height:7px;accent-color:var(--green)}
+#result{margin:0 0 36px}
+.row,footer,.more{justify-content:space-between;gap:15px}
+.row{font-size:14px;color:var(--green);margin-bottom:10px}
+#bar{height:12px;border-radius:6px;overflow:hidden;background:var(--paper);margin:16px 0}
+#bar span,#counts span:before{display:block;background:var(--color,#d47935);height:100%}
+.same{--color:#297362}.missing{--color:#c85638}.extra{--color:#5680a0}.content{--color:#cf8728}.size{--color:#88538d}.empty{--color:#707687}.error{--color:#ab3643}
+#counts{gap:7px 20px;flex-wrap:wrap}
+#counts span:before{content:'';display:inline-block;width:10px;height:10px;border-radius:4px;margin-right:6px}
+#note{font-size:14px;margin:12px 0 0}
+#list{margin-top:20px}
+#rows>div{display:grid;grid-template-columns:100px 1fr auto;gap:10px;align-items:center;font-size:14px;padding:12px 0;border-top:1px solid var(--line)}
+#rows bdi,code{font:14px/1.65 Consolas,monospace;overflow-wrap:anywhere}
+#rows small{font-size:13px;color:var(--sub)}
+#guide{border-top:1px solid var(--line);padding:28px 0}
+.paths{background:#eef2ec;border-radius:14px;padding:18px 22px;display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center}
+.paths span{font-size:13px;font-weight:650;color:var(--sub)}
+code{color:var(--green);user-select:all}
+details{border-block:1px solid var(--line);padding:17px 0;font-size:14px}
+summary{font-size:15px;cursor:pointer;font-weight:600;color:var(--ink)}
+.more{background:#e8f1e9;padding:24px 28px;border-radius:16px;margin:32px 0 44px}
+.more p{margin:4px 0 0}
+.more p a{margin-left:3px;text-decoration:underline;text-underline-offset:3px}
+footer{padding:20px 0 30px;border-top:1px solid var(--line);font-size:13px}
+@media(max-width:980px){.hero,#guide{gap:4%}.paths{grid-template-columns:1fr;gap:5px}.paths code+span{margin-top:10px}.panel{padding:18px}}
+@media(max-width:790px){body{max-width:575px}.hero,#guide{grid-template-columns:minmax(0,1fr);gap:20px}.hero{margin:38px 0 28px}.more{align-items:flex-start;flex-direction:column}.safe{margin-top:12px}.hero>div:first-child>p{font-size:15px}.hero br:not(h1 br){display:none}#rows>div{grid-template-columns:1fr;gap:4px}}
+@media(max-width:500px){header{height:68px;gap:10px}header span,#offline{font-size:12px}.brand{gap:6px;font-size:18px}.brand svg{width:28px}.panel,#result,.more{padding:16px}.actions{gap:12px;font-size:14px}.pick{padding:14px;gap:9px}.pick b{min-width:32px;height:36px}#compare{padding:10px 16px}.row,footer{font-size:12px}h2{font-size:19px}.safe{font-size:13px}}
+@media(max-width:355px){header>span{display:none}.safe{align-items:flex-start}.safe svg{flex-shrink:0}.pick i{display:none}}</style>
+</head>
+<body>
+<header>
+<a class="brand" href="https://nnnaughtydog.github.io/codex-session-shelf/" target="_blank" rel="noopener"><svg width="35" height="35" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#192f30"/><path d="M10 9h13l6 6v14H10z" fill="#fffdf5" transform="rotate(10 20 20)"/><path d="M7 16h10l3 3h12l-3 13H6z" fill="#fd8550"/></svg>拾页</a>
+<span>会话备份核对</span>
+<a id="offline" href="./index.html" download="Shiye-Check.html">下载离线工具 ↓</a></header>
+<main>
+<section class="hero">
+<div><div class="eyebrow"><i></i> CODEX &nbsp; / &nbsp; BACKUP CHECK</div>
+<h1>换电脑前，<br><em>核对一下备份。</em></h1>
+<p>从原目录和备份盘各选一份 Codex 会话记录。<br>逐个文件比对，连大小相同的差异也能查到。</p>
+<div class="safe"><svg aria-hidden="true" width="17" height="18" viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 1 16 4v5q0 6-7 10Q2 15 2 9V4z"/><path d="m5 9 3 3 5-6"/></svg>本地只读 · 不显示对话正文 · 无需登录</div>
+</div>
+<div class="panel">
+<div class="pair">
+<button class="pick" id="pickA"><b>A</b><span>选择原目录<small id="labelA">原电脑的 sessions</small></span><i>＋</i></button>
+<button class="pick" id="pickB"><b>B</b><span>选择备份目录<small id="labelB">备份盘里同一层级的文件夹</small></span><i>＋</i></button>
+</div>
+<input type="file" id="fileA" webkitdirectory multiple hidden>
+<input type="file" id="fileB" webkitdirectory multiple hidden>
+<div class="actions"><button id="compare" disabled>开始核对</button><button id="demo">试用示例 →</button><button id="reset" hidden>清空</button><button id="cancel" hidden>停止</button></div>
+<p role="status" id="status">请选择两处不同的位置，浏览器无法判断是否重复选了同一目录。</p>
+<progress id="progress" max="1" value="0" hidden></progress>
+</div>
+</section>
+<section id="result" hidden aria-labelledby="outcome">
+<div class="row"><span id="badge">核对结果</span><button id="reveal" aria-pressed="false" hidden>显示相对路径</button></div>
+<h2 id="outcome"></h2>
+<div id="bar" aria-hidden="true"></div>
+<div id="counts"></div>
+<p id="note"></p>
+<div id="list" hidden><div id="rows"></div><button id="next" hidden>再显示 50 条</button></div>
+</section>
+<section id="guide">
+<div><h2>原目录在哪儿？</h2><p>Windows 在资源管理器地址栏粘贴以下路径。macOS 在访达按 ⇧⌘G。归档记录请另选同级的 <code>archived_sessions</code> 再核对一次。</p></div>
+<div class="paths"><span>Windows</span><code>%USERPROFILE%\.codex\sessions</code><span>macOS / Linux</span><code>~/.codex/sessions</code></div>
+</section>
+<details><summary>看懂核对结果与适用范围</summary>
+<p>先完成复制并暂停写入，再选择相同层级的两个文件夹。不要选整个 .codex。可以选择已映射到文件管理器的 NAS 目录。浏览器可能把目录授权称为“上传”，页面只在本机读取文件。网络盘和云盘本身可能需要联网读取。</p>
+<p>只检查名称符合 rollout-*.jsonl 的文件。按选中目录内的相对路径配对，区分大小写，忽略最外层目录名。目录层级不同、移动或改名可能显示为缺少和新增。大小相同的非空文件每次最多读取每份 2 MiB，逐字节比对，发现不同即停止比较该文件。大小不同直接标记差异。两个文件都为空时单列提示。</p>
+<p>核对仅覆盖浏览器交给页面的文件。结果不能证明原始记录完整、有效或可恢复，也不包含项目源码、配置、索引和云端记录。工具不会写入、修复或删除文件，不能恢复应用侧栏。不要仅凭本页结果清除原件。</p>
+<p>页面不保存结果。清空或刷新即可释放选择。文件名和相对路径可能含会话编号，分享前请隐藏。推荐新版桌面 Edge 或 Chrome。下载本页后可断网打开。点击外部链接会访问相应网站。</p>
+</details>
+<section class="more"><div><h2>想看看备份里的对话？</h2><p>用拾页免费搜索原文，逐条导出 Markdown。也可以用虚构对话<a href="https://nnnaughtydog.github.io/codex-session-shelf/#archive-demo" target="_blank" rel="noopener">试做加密会话册</a>。</p></div><a class="read" href="https://nnnaughtydog.github.io/codex-session-shelf/" target="_blank" rel="noopener">打开阅读器 ↗</a></section>
+</main>
+<footer>独立工具，与 OpenAI 无隶属关系 <a href="https://github.com/NNNaughtyDog/codex-session-shelf" target="_blank" rel="noopener">GitHub ↗</a></footer>
+<script>/* Compare an explicit pair of directories. Never parse the contents. */
+const BackupCheck=(()=>{
+  const chunk=2*1024*1024;
+  function collect(files){
+    const map=new Map();
+    let skipped=0,bytes=0,folder='';
+    for(const file of files){
+      const path=file.webkitRelativePath||file.name;
+      if(!/^rollout-.*\.jsonl$/i.test(file.name)){skipped++;continue}
+      const split=path.indexOf('/');
+      const rel=path.slice(split+1);
+      if(map.has(rel))throw Error('出现同名的相对路径，请分别选一个目录。');
+      if(!folder&&split>0)folder=path.slice(0,split);
+      map.set(rel,file);
+      bytes+=file.size;
+    }
+    return {map,skipped,bytes,folder};
+  }
+  async function same(a,b,signal){
+    if(a.size!==b.size)return 'size';
+    if(!a.size)return 'empty';
+    for(let i=0;i<a.size;i+=chunk){
+      signal.throwIfAborted();
+      try{
+        const parts=await Promise.all([a,b].map(file=>file.slice(i,i+chunk).arrayBuffer()));
+        const [u,v]=parts.map(buf=>new Uint8Array(buf));
+        if(u.length!==Math.min(chunk,a.size-i)||u.length!==v.length)return 'error';
+        for(let j=0;j<u.length;j++)if(u[j]!==v[j])return 'content';
+      }catch(e){signal.throwIfAborted();return 'error'}
+    }
+    return 'same';
+  }
+  async function compare(a,b,signal,progress=()=>{}){
+    const keys=new Set([...a.keys(),...b.keys()]);
+    const counts={same:0,missing:0,size:0,content:0,extra:0,error:0,empty:0},rows=[];
+    let i=0,t=performance.now();
+    for(const key of keys){
+      signal.throwIfAborted();
+      const l=a.get(key),r=b.get(key);
+      const kind=!l?'extra':!r?'missing':await same(l,r,signal);
+      signal.throwIfAborted();
+      counts[kind]++;
+      if(kind!=='same')rows.push({key,kind,a:l?.size,b:r?.size});
+      i++;
+      if(performance.now()-t>90||i===keys.size){
+        progress(i,keys.size);
+        await new Promise(resolve=>setTimeout(resolve,0));t=performance.now();
+      }
+    }
+    signal.throwIfAborted();
+    return {counts,rows};
+  }
+  return {collect,compare};
+})();
+if(typeof module!=='undefined')module.exports=BackupCheck;
+;
+(()=>{
+  const $=id=>document.getElementById(id);
+  const el=(tag,txt)=>{const e=document.createElement(tag);e.textContent=txt;return e};
+  const names={same:'一致',missing:'备份缺少',size:'大小不同',content:'内容不同',extra:'仅在备份',error:'读取失败',empty:'两份均为空'};
+  const emptyTip='请选择两处不同的位置，浏览器无法判断是否重复选了同一目录。';
+  const emptyLabels={A:'原电脑的 sessions',B:'备份盘里同一层级的文件夹'};
+  const picked={A:null,B:null};
+  let controller=null,diffs=[],page=0;
+  function size(bytes){
+    if(bytes===undefined)return '无';
+    if(bytes<1024)return bytes+' B';
+    if(bytes<1048576)return (bytes/1024).toFixed(1)+' KiB';
+    return (bytes/1048576).toFixed(1)+' MiB';
+  }
+  function hidePaths(){
+    $('rows').replaceChildren();page=0;$('list').hidden=true;
+    $('reveal').textContent='显示相对路径';$('reveal').setAttribute('aria-pressed','false');
+  }
+  function clear(){
+    hidePaths();diffs=[];$('result').hidden=true;$('note').textContent='';
+    $('progress').hidden=true;
+  }
+  function controls(){
+    const busy=!!controller;
+    for(const id of ['pickA','pickB','demo'])$(id).disabled=busy;
+    $('reset').hidden=busy||(!picked.A&&!picked.B&&$('result').hidden);
+    $('compare').disabled=busy||!picked.A||!picked.B;
+    $('cancel').hidden=!busy;
+    $('demo').hidden=!!(picked.A||picked.B);
+  }
+  function choose(side){
+    const src=$('file'+side);
+    if(!src.files.length)return;
+    clear();picked[side]=null;
+    const label=$('label'+side);
+    label.textContent=emptyLabels[side];$('pick'+side).classList.remove('ready');
+    try{
+      const data=BackupCheck.collect(src.files);
+      if(!data.map.size)throw Error('所选目录没有 rollout-*.jsonl 文件，请检查目录层级。');
+      picked[side]=data;
+      label.textContent=data.folder+' · '+data.map.size+' 份 · '+size(data.bytes)+(data.skipped?' · 已略过 '+data.skipped+' 个其他文件':'');
+      $('pick'+side).classList.add('ready');$('status').textContent=emptyTip;
+    }catch(e){$('status').textContent=e.message}
+    src.value='';controls();
+  }
+  function examples(){
+    const a=new Map(),b=new Map();
+    for(let i=1;i<=12;i++){
+      const path='2026/12/rollout-sample-'+String(i).padStart(2,'0')+'.jsonl';
+      const file=text=>new File([JSON.stringify({demo:text})+'\n'],path.split('/').pop());
+      if(i!==12)a.set(path,file('sample'));
+      if(i!==10)b.set(path,file(i===11?'change':'sample'));
+    }
+    return [a,b];
+  }
+  function showNext(){
+    const frag=document.createDocumentFragment();
+    for(const row of diffs.slice(page,page+50)){
+      const line=el('div','');
+      line.append(el('b',names[row.kind]),el('bdi',row.key),el('small','A '+size(row.a)+'  /  B '+size(row.b)));
+      frag.append(line);
+    }
+    $('rows').append(frag);page+=50;$('next').hidden=page>=diffs.length;
+  }
+  function render({counts,rows},demo){
+    diffs=rows;
+    const total=Object.values(counts).reduce((a,b)=>a+b,0);
+    $('result').hidden=false;
+    $('reveal').hidden=!rows.length;
+    $('badge').textContent=demo?'示例结果 · 虚构文件':'本次核对 · 仅限已选记录';
+    const match=counts.same;
+    $('outcome').textContent=rows.length?match+' 份一致，'+rows.length+' 处需要查看':match+' 份非空记录逐字节一致';
+    $('bar').replaceChildren();$('counts').replaceChildren();
+    for(const [key,n] of Object.entries(counts)){
+      if(!n)continue;
+      const segment=el('span','');segment.className=key;segment.style.width=(100*n/total)+'%';
+      const item=el('span',names[key]+' '+n);item.className=key;
+      $('bar').append(segment);$('counts').append(item);
+    }
+    const notes=[];
+    if(counts.missing||counts.extra)notes.push('先确认两边目录层级相同。改名或移动也会造成单侧缺少。');
+    if(counts.content||counts.size)notes.push('请保留两份文件。写入中的会话也可能出现差异。');
+    if(counts.empty||counts.error)notes.push('空文件或读取失败的文件未计入一致，请另行检查。');
+    if(!rows.length)notes.push('确认选的是两个独立副本。内容相同不能证明原件可用，请再抽查对话并保留原件。');
+    $('note').textContent=notes.join('');
+    $('status').textContent=demo?'刚刚比较了内置示例。选择任一目录即可退出示例。':'核对完成。结果仅限浏览器提供的 rollout-*.jsonl 文件。';
+    $('result').scrollIntoView({block:'nearest'});
+  }
+  async function run(demo){
+    if(controller||(!demo&&(!picked.A||!picked.B)))return;
+    controller=new AbortController();clear();controls();
+    $('status').textContent='正在核对，请保持文件不变…';
+    $('progress').value=0;$('progress').hidden=false;
+    try{
+      const [a,b]=demo?examples():[picked.A.map,picked.B.map];
+      const result=await BackupCheck.compare(a,b,controller.signal,(i,n)=>{
+        $('progress').value=i/n;$('status').textContent='已核对 '+i+' / '+n;
+      });
+      render(result,demo);
+    }catch(e){$('status').textContent=controller.signal.aborted?'已停止，未生成部分结果。':'核对中断，请重新选择目录。'}
+    finally{controller=null;$('progress').hidden=true;controls()}
+  }
+  for(const side of ['A','B']){
+    $('pick'+side).onclick=()=>$('file'+side).click();
+    $('file'+side).onchange=()=>choose(side);
+  }
+  $('demo').onclick=()=>run(true);
+  $('compare').onclick=()=>run(false);
+  $('cancel').onclick=()=>controller?.abort();
+  $('reveal').onclick=()=>{
+    if(!$('list').hidden){hidePaths();return}
+    $('list').hidden=false;$('reveal').textContent='隐藏相对路径';$('reveal').setAttribute('aria-pressed','true');showNext();
+  };
+  $('next').onclick=showNext;
+  $('reset').onclick=()=>{
+    clear();
+    for(const s of ['A','B']){
+      picked[s]=null;$('file'+s).value='';$('label'+s).textContent=emptyLabels[s];$('pick'+s).classList.remove('ready');
+    }
+    $('status').textContent=emptyTip;controls();
+  };
+  if(location.protocol==='file:')$('offline').hidden=true;
+  controls();
+})();</script>
+</body></html>
