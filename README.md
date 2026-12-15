@@ -4,6 +4,8 @@
 
 [打开免费阅读器](https://nnnaughtydog.github.io/codex-session-shelf/)　·　[下载离线版 Shiye.html](https://github.com/NNNaughtyDog/codex-session-shelf/releases/latest/download/Shiye.html)　·　[版本与校验值](https://github.com/NNNaughtyDog/codex-session-shelf/releases)
 
+**创作者主页**　拾页已入驻爱发电，账号为 [拾页工具（shiyeTools）](https://afdian.com/a/shiyeTools)。专业版尚未开售，请勿使用「自选金额」购买，赞助不会发放激活码。
+
 ![在虚构的书店项目里搜索和导出会话](assets/reader.png)
 
 ## 第一次使用
