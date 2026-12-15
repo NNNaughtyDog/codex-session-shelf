@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KV6cryq3Bc3m7mJHK4dskwTql8ArK1E2XUuu3nHcuWk='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-LczawaPPoiwqz0vBLXN/Zi+DYys1dtayfifxSIZwZOw='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>拾页 · Codex 会话找回、搜索与导出 | Session Shelf</title>
@@ -128,6 +128,14 @@ footer{font-size:12px}dialog{padding:20px 16px}
 #trialFoot a,#trialFinish a,#webArchive a{color:var(--green);font-weight:650;text-decoration:underline;text-underline-offset:3px}
 #webArchive{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 #webArchive a.small{background:var(--green);color:white;text-decoration:none}
+#english{color:var(--green);gap:4px;white-space:nowrap}
+#enGuide{line-height:1.55;overflow-wrap:anywhere}
+#enGuide h3{margin-top:15px}
+#enGuide h3+p{margin-top:4px}
+#enGuide a{font-size:14px;color:var(--green);text-decoration:underline;text-underline-offset:3px}
+#enSample{width:100%;margin-bottom:20px}
+@media(max-width:980px){#english span{display:none}.top{gap:14px}}
+@media(max-width:370px){.top{gap:6px}#download{padding:8px 6px}#english{font-size:13px}}
 @media(max-width:500px){.examples{gap:0 15px}.examples .example{font-size:13px}.examples i{display:none}.top{gap:9px}}</style>
 </head>
 <body>
@@ -790,5 +798,41 @@ document.addEventListener('click',e=>{
   statusLine.textContent=name.endsWith('.zip')?'示例 ZIP 已生成。解压后先打开 INDEX.md。':'加密示例已生成。请用刚才设置的密码打开 Shiye-Book.html。';
   finished.hidden=false;
 },true);
-if(location.hash==='#archive-demo')$('trial').click();</script>
+// The web guide can run the video example only from the empty start screen.
+function showGuide(){
+  const guide=el('div');guide.id='enGuide';guide.lang='en';
+  guide.append(el('p','Shiye reads local Codex logs in your browser. The controls are in Chinese. Search and single-chat Markdown export are free.'));
+  if(!sessions.length){
+    const sample=btn('Find “book club” in 5 sample chats',()=>{
+      if(sessions.length)return;
+      $('modal').close();
+      $('demo').click();
+      $('query').value='读书会';search();
+      const tip=el('span','Fictional example · The highlighted 读书会 means “book club”. The last message gives the time as Saturday at 3 PM. Select 导出 MD to save the chat or 清空并返回 to start over.');
+      tip.lang='en';$('alert').replaceChildren(tip);
+    },'primary');
+    sample.id='enSample';guide.append(sample);
+  }
+  guide.append(
+    el('h3','1. Find your files'),
+    el('p','On Windows, press Win + E and enter %USERPROFILE%\\.codex in the address bar. On macOS or Linux, open ~/.codex. If you set CODEX_HOME, start there.'),
+    el('h3','2. Select a sessions folder'),
+    el('p','Click 选择会话文件夹 and choose only sessions or archived_sessions. Keep the rest of .codex private. The reader looks for rollout-*.jsonl files. It cannot restore the sidebar or recover deleted or cloud-only chats.'),
+    el('h3','3. Search and export'),
+    el('p','Enter a phrase in the search box. Choose a result, then 导出 MD to save it. Leave 基础脱敏 checked for basic redaction. Always review the file for private details before sharing.'),
+    el('p','The offline Pro edition adds batch export, custom redaction and encrypted archives.')
+  );
+  const link=detailsLink();link.textContent='Check Pro availability on GitHub ↗';guide.append(link);
+  modal('Find a Codex chat',guide);
+  $('mt').lang='en';$('close').setAttribute('aria-label','Close');
+  $('modal').addEventListener('close',()=>{
+    $('mt').removeAttribute('lang');$('close').setAttribute('aria-label','关闭');
+  },{once:true});
+}
+const english=btn('English',showGuide,'plain');
+english.id='english';english.lang='en';english.setAttribute('aria-label','English guide');
+english.setAttribute('aria-haspopup','dialog');english.append(el('span','guide'));
+$('help').before(english);
+if(location.hash==='#archive-demo')$('trial').click();
+else if(location.hash==='#english')showGuide();</script>
 </body></html>

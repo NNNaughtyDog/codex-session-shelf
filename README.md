@@ -49,6 +49,8 @@ Windows 上按 Win + E，在地址栏粘贴路径。使用自定义 `CODEX_HOME`
 <a id="pro"></a>
 ## 离线版与专业版
 
+**English** · Search and single-chat export are free. [Try the book club search](https://nnnaughtydog.github.io/codex-session-shelf/#english) with five fictional chats. Offline Pro 1.0 adds batch export, custom redaction and encrypted archives for your own files. The personal license for this version costs CNY 49 once. Only buy through a verified product link in this section. If no product link appears, sales are closed. A donation does not activate Pro.
+
 单个 HTML 文件，双击打开。搜索、逐段 Markdown 导出、基础脱敏和接续摘录免费使用，不限次数。
 
 需要整理多段对话时，离线版还提供以下功能。先打开示例，再点 **批量归档** 即可完整试用。
