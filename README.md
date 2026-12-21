@@ -8,7 +8,7 @@
 
 **[做一张 Codex 年度回顾海报 ↗](https://nnnaughtydog.github.io/codex-session-shelf/year/)**　免费在本机生成提问热力图，查看活跃天数、最长连续天数，导出 PNG。可切换成月度统计，隐藏具体日期。海报不含对话或项目名。
 
-**创作者主页**　拾页已入驻爱发电，账号为 [拾页工具（shiyeTools）](https://afdian.com/a/shiyeTools)。专业版尚未开售，请勿使用「自选金额」购买，赞助不会发放激活码。
+**[拾页专业版 1.0 · 个人版 49 元买断](https://afdian.com/item/74479708f85411f181b452540083324c)**　未登录时可先在[爱发电「拾页工具」主页](https://afdian.com/a/shiyeTools)查看商品和价格。详情页可能要求登录。只在对应商品页购买，请勿使用「自选金额」付款，普通赞助不会发放激活码。
 
 ![在虚构的书店项目里搜索和导出会话](assets/reader.png)
 
@@ -49,7 +49,7 @@ Windows 上按 Win + E，在地址栏粘贴路径。使用自定义 `CODEX_HOME`
 <a id="pro"></a>
 ## 离线版与专业版
 
-**English** · Search and single-chat export are free. [Try the book club search](https://nnnaughtydog.github.io/codex-session-shelf/#english) with five fictional chats. Offline Pro 1.0 adds batch export, custom redaction and encrypted archives for your own files. The personal license for this version costs CNY 49 once. Only buy through a verified product link in this section. If no product link appears, sales are closed. A donation does not activate Pro.
+**English** · Search and single-chat export are free. [Try the book club search](https://nnnaughtydog.github.io/codex-session-shelf/#english) with five fictional chats. Offline Pro 1.0 adds batch export, custom redaction and encrypted archives for your own files. [Buy a personal license for version 1.0 on Afdian](https://afdian.com/item/74479708f85411f181b452540083324c) for a one-time payment of CNY 49, limited to one per account. You may need to sign in to view the item. The paid order includes an offline activation code in an automatic message. Donations do not activate Pro. The app interface is in Simplified Chinese.
 
 单个 HTML 文件，双击打开。搜索、逐段 Markdown 导出、基础脱敏和接续摘录免费使用，不限次数。
 
@@ -59,7 +59,13 @@ Windows 上按 Win + E，在地址栏粘贴路径。使用自定义 `CODEX_HOME`
 - 按指定文字遮盖客户名、内部代号等，导出前逐段检查。
 - 创建一个可独立打开、解锁后可全文搜索的加密 HTML 会话册。密码由用户设置，没有找回功能。请先验证能解锁再妥善备份。
 
-**专业版 1.0** 计划在爱发电售卖，个人版 49 元一次买断当前版本。当前开放示例体验。正式开售前请勿付款。个人文件批量导出需要离线激活码。激活码仅在本机验证，选择记住时只在当前浏览器保存激活码。换浏览器或移动文件后可能需要重输。
+**购买与激活**　个人使用权 49 元一次买断 1.0 版，每个爱发电账号限购 1 份。建议先用自己的文件免费试读，再用下方示例试用批量归档。
+
+1. 登录爱发电，打开[拾页专业版 1.0 商品页](https://afdian.com/item/74479708f85411f181b452540083324c)，核对创作者「拾页工具」、商品名称和 49 元价格。
+2. 付款成功后，在爱发电的自动回复中查看并保存个人激活码。请勿公开或转发。
+3. 用电脑下载[拾页 1.0 离线版](https://github.com/NNNaughtyDog/codex-session-shelf/releases/download/v1.0.0/Shiye.html)，用新版 Edge 或 Chrome 打开，点「专业版体验」，只粘贴激活码，再点「离线激活」。
+
+激活码仅在本机验证。选择记住时，激活码只保存在当前浏览器。换浏览器或移动文件后可能需要重输。
 
 **[用 5 段虚构对话试一次](https://nnnaughtydog.github.io/codex-session-shelf/#archive-demo)**　无需提供自己的记录。点「检查正文」看“海边书店”是否已隐去，然后导出 ZIP 查看目录，或创建加密会话册。给示例设置单独的测试密码，下载后双击 HTML，解锁并搜索「读书会」。示例可重复使用。
 
